@@ -47,14 +47,19 @@ namespace MySecureBackend.WebApi.Controllers
 
         // POST: api/environment2d
         [HttpPost]
-        public IActionResult Create(Environment2D environment)
+        public async Task<IActionResult> Create(Environment2D environment)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var created = _repository.Create(environment);
-            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created); // dit is code 201
-            //return Ok(created); - dit is code 200
+            var userId = _authenticationService.GetCurrentAuthenticatedUserId();
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+
+            environment.UserId = userId;
+
+            var created = await _repository.CreateAsync(environment);
+            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created); // code 201
         }
 
         // PUT: api/environment2d/5
@@ -80,9 +85,13 @@ namespace MySecureBackend.WebApi.Controllers
 
         // DELETE: api/environment2d/5
         [HttpDelete("{id}")]
-        public IActionResult Delete(int id)
+        public async Task<IActionResult> Delete(int id)
         {
-            var deleted = _repository.Delete(id);
+            var userId = _authenticationService.GetCurrentAuthenticatedUserId();
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+
+            var deleted = await _repository.DeleteAsync(id, userId);
             if (!deleted)
                 return NotFound();
 
