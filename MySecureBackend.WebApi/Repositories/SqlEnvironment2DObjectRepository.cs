@@ -63,6 +63,13 @@ namespace MySecureBackend.WebApi.Repositories
         public async Task<bool> DeleteAsync(int id, string userId)
         {
             using var connection = new SqlConnection(_connectionString);
+
+            // Eerst objecten verwijderen
+            await connection.ExecuteAsync(
+                "DELETE FROM Object2D WHERE EnvironmentId = @Id",
+                new { Id = id });
+
+            // Dan de wereld verwijderen
             var sql = "DELETE FROM Environment2D WHERE Id = @Id AND UserId = @UserId";
             var rowsAffected = await connection.ExecuteAsync(sql, new { Id = id, UserId = userId });
             return rowsAffected > 0;

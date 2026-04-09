@@ -35,7 +35,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddIdentityApiEndpoints<IdentityUser>(options =>
 {
     options.User.RequireUniqueEmail = true;
-    options.Password.RequiredLength = 8;
+    options.Password.RequiredLength = 10;
 })
 .AddRoles<IdentityRole>()
 .AddDapperStores(options =>
@@ -50,11 +50,12 @@ builder.Services.AddTransient<IAuthenticationService, AspNetIdentityAuthenticati
 
 // To use a SQL-backed repository instead, uncomment the following line:
 builder.Services.AddTransient<IEnvironment2DRepository, SqlEnvironment2DObjectRepository>(o => new SqlEnvironment2DObjectRepository(sqlConnectionString!));
+builder.Services.AddTransient<IObject2DRepository, Object2DRepository>(o => new Object2DRepository(sqlConnectionString!));
 
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
-    options.ExpireTimeSpan = TimeSpan.FromHours(8);
+    options.ExpireTimeSpan = TimeSpan.FromHours(24);
     options.SlidingExpiration = true;
 });
 var app = builder.Build();

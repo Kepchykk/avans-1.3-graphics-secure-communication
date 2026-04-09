@@ -20,7 +20,7 @@ namespace MySecureBackend.WebApi.Controllers
 
         // GET: api/environment2d
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Environment2D>>> GetAll()
+        public async Task<ActionResult<IEnumerable<Environment2D>>> GetAll() //
         {
             var UserId = _authenticationService.GetCurrentAuthenticatedUserId();
             if (string.IsNullOrEmpty(UserId))
@@ -30,7 +30,7 @@ namespace MySecureBackend.WebApi.Controllers
 
         }
 
-        // GET: api/environment2d/5
+        // GET: api/environment2d
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
@@ -62,7 +62,7 @@ namespace MySecureBackend.WebApi.Controllers
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created); // code 201
         }
 
-        // PUT: api/environment2d/5
+        // PUT: api/environment2d
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, Environment2D environment)
         {
@@ -80,10 +80,10 @@ namespace MySecureBackend.WebApi.Controllers
             if (!updated)
                 return NotFound();
 
-            return Ok(environment);
+            return Ok(environment); // code 200 
         }
 
-        // DELETE: api/environment2d/5
+        // DELETE: api/environment2d
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
@@ -93,7 +93,7 @@ namespace MySecureBackend.WebApi.Controllers
 
             var deleted = await _repository.DeleteAsync(id, userId);
             if (!deleted)
-                return NotFound();
+                return NotFound(); 
 
             return NoContent();
         }
